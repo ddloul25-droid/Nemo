@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نجوم 2027 على شكل قلب — Nemo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #0a1124;
+      --bg-bottom: #111b36;
+      --gold: #e6c474;
+      --gold-bright: #f7df9c;
+      --gold-dim: rgba(230, 196, 116, 0.42);
+      --rose: #e37b9d;
+      --rose-glow: rgba(227, 123, 157, 0.65);
+      --panel-bg: rgba(16, 26, 52, 0.78);
+      --panel-border: rgba(230, 196, 116, 0.24);
+      --text-main: #f3efe6;
+      --text-muted: rgba(243, 239, 230, 0.72);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at 50% 18%, #162447 0%, var(--bg-top) 48%, var(--bg-bottom) 100%);
+      color: var(--text-main);
+      font-family: "Tajawal", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 28px 16px 40px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* الشعار الذهبي المزدوج */
+    .emblem {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      display: grid;
+      place-items: center;
+      position: relative;
+      box-shadow: 0 0 24px rgba(230, 196, 116, 0.16);
+    }
+
+    .emblem::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-dim);
+    }
+
+    .emblem span {
+      font-family: "Amiri", serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      color: var(--gold-bright);
+      z-index: 1;
+    }
+
+    .title {
+      margin: 4px 0 0;
+      font-family: "Amiri", serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      text-align: center;
+    }
+
+    .subtitle {
+      margin: -6px 0 4px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* كوكبة النجوم الـ 12 على شكل قلب بدون خطوط */
+    .heart-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 0.96;
+      max-width: 390px;
+      margin: 2px auto;
+    }
+
+    .star-btn {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: transparent;
+      border: none;
+      padding: 6px;
+      cursor: pointer;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+
+    .star-btn:hover {
+      transform: translate(-50%, -50%) scale(1.14);
+    }
+
+    .star-btn:focus-visible {
+      outline: 1.5px dashed var(--gold-bright);
+      border-radius: 50%;
+    }
+
+    .star-btn svg {
+      width: 33px;
+      height: 33px;
+      display: block;
+      fill: var(--gold);
+      filter: drop-shadow(0 0 8px rgba(230, 196, 116, 0.45));
+      transition: fill 0.35s ease, filter 0.35s ease;
+    }
+
+    .star-btn.opened svg {
+      fill: var(--rose);
+      filter: drop-shadow(0 0 12px var(--rose-glow));
+    }
+
+    .star-btn.active svg {
+      transform: scale(1.12);
+    }
+
+    /* صندوق الرسالة */
+    .message-box {
+      width: 100%;
+      min-height: 118px;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 20px;
+      padding: 18px 20px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .message-label {
+      font-size: 0.85rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .message-text {
+      margin: 0;
+      font-family: "Amiri", serif;
+      font-size: 1.18rem;
+      line-height: 1.85;
+      color: var(--text-main);
+      white-space: pre-line;
+    }
+
+    .counter {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .footer-notes {
+      margin-top: 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .made-by {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .qamar-quote {
+      font-family: "Amiri", serif;
+      font-size: 1.05rem;
+      color: var(--gold-bright);
+    }
+  </style>
+</head>
+<body>
+  <main class="card" aria-label="بطاقة نجوم 2027 على شكل قلب">
+    <div class="emblem" aria-hidden="true">
+      <span>Nemo</span>
+    </div>
+
+    <h1 class="title">نجوم 2027 على شكل قلب</h1>
+    <p class="subtitle">اختاري كل نجمة واقرئي رسالتها</p>
+
+    <section class="heart-stage" id="heartStage" aria-label="النجوم الاثنتا عشرة"></section>
+
+    <section class="message-box" aria-live="polite">
+      <div class="message-label" id="messageLabel">نجمة 2027</div>
+      <p class="message-text" id="messageText">اضغطي على أي نجمة لتفتحي رسالتها.</p>
+    </section>
+
+    <div class="counter" id="counter">تم فتح 0 من 12 نجمة</div>
+
+    <footer class="footer-notes">
+      <div class="made-by">صنع بحب من lolo</div>
+      <div class="qamar-quote">مَالِي بِنَّجُومِ السَّمَا مَا دَامَ مَعَايَ قَمَرُهَا</div>
+    </footer>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "stars_2027_heart_v8_nemo_lolo_qamar";
+
+    // إحداثيات النجوم الـ 12 لرسم قلب واضح ومتناسق
+    const STAR_POSITIONS = [
+      { x: 31, y: 15 }, // قمة القلب اليسرى
+      { x: 69, y: 15 }, // قمة القلب اليمنى
+      { x: 15, y: 27 }, // انحناء أعلى يسار
+      { x: 50, y: 27 }, // الوادي الأوسط للقلب
+      { x: 85, y: 27 }, // انحناء أعلى يمين
+      { x: 12, y: 49 }, // جانب أيسر
+      { x: 88, y: 49 }, // جانب أيمن
+      { x: 24, y: 69 }, // أسفل يسار
+      { x: 76, y: 69 }, // أسفل يمين
+      { x: 38, y: 83 }, // اقتراب من الذيل يسار
+      { x: 62, y: 83 }, // اقتراب من الذيل يمين
+      { x: 50, y: 95 }  // رأس القلب السفلي
+    ];
+
+    const MESSAGES = [
+      "فإنَّكَِ قَد سَكَنْتَِ خِلالَ رَوْحي\n‏ومَن يسْكُنُ خِلالَ الرُّوحِ غَالي!\"",
+      "واحشتني موت ترى",
+      "دايماً اتأمل وجودك بحياتي وأستغرب كيف إنسانة وحدة قدرت تصير كل هالقد مهمة بالنسبة لي",
+      "أحب صوتك وسوالفك ودلعك اللي مخبيته عني صح ما تبينينه دايم بس بعترف انو ألذ شي أسمعه",
+      "لو أقدر أعطيك مكان تهربين له من كل شيء متعبك، كان خليت قلبي كله حضن لك. أبيك تحسين إنك مو لحالك مهما صار",
+      "أبغا تجمعني معاك ذكريات حنونه و أشياء نطقمها ونلبسها سوى او نسويها مهما كثرت تبقى أجمل شي أقتنيه وأملكه",
+      "مايرضيني اخلي بخاطرك شي يزعلك او ينقصك ودي اجيب لك كل الدنيا عشان اشوفك مبسوطه ومرتاحه",
+      "أهيم فيك هيام\nووصلت لمرحلة الإدمان فيك\nأحبك وأحب إنك لي\nوأحب شعوري معك",
+      "أحب كل شيء يجمعني فيك\nوأنت اكتفائي وكل اللي أبيه",
+      "أريد أن أحبّكِ بطريقة تجعلكِ لا تتساءلين أبدًا إن كنتِ محبوبة بما يكفي، أريد أن يصلكِ الحبّ مني واضحًا، دافئًا، وممتلئًا بكِ.",
+      "لَوْلاكَ ما زارَ القَمَرُ لَيْلَ الأحْبابِ\nوَلا لَوَّحَتْ شَمْسُ المَحَبَّةِ جَبِيني",
+      "يازين عام مرني وأنتي فيه\nويازين عامَ مقبلٍ وأنتي معي"
+    ];
+
+    const ORDINALS = [
+      "النجمة الأولى", "النجمة الثانية", "النجمة الثالثة", "النجمة الرابعة",
+      "النجمة الخامسة", "النجمة السادسة", "النجمة السابعة", "النجمة الثامنة",
+      "النجمة التاسعة", "النجمة العاشرة", "النجمة الحادية عشرة", "النجمة الثانية عشرة"
+    ];
+
+    let openedSet = new Set();
+    let activeIndex = null;
+    let audioCtx = null;
+
+    function loadOpened() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        if (Array.isArray(saved)) {
+          openedSet = new Set(saved.filter((n) => Number.isInteger(n) && n >= 0 && n < 12));
+        }
+      } catch (_) {}
+    }
+
+    function saveOpened() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...openedSet]));
+      } catch (_) {}
+    }
+
+    function playCrystalSparkle() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        [1046.5, 1567.98].forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + i * 0.055);
+          gain.gain.setValueAtTime(0.0001, now + i * 0.055);
+          gain.gain.exponentialRampToValueAtTime(0.045, now + i * 0.055 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.055 + 0.45);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.055);
+          osc.stop(now + i * 0.055 + 0.48);
+        });
+      } catch (_) {}
+    }
+
+    function createStarSvg() {
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      const path = document.createElementNS(svgNS, "path");
+      path.setAttribute(
+        "d",
+        "M12 2.2l2.95 6.08 6.7.95-4.87 4.7 1.17 6.67L12 17.45l-5.95 3.15 1.17-6.67L2.35 9.23l6.7-.95L12 2.2z"
+      );
+      svg.appendChild(path);
+      return svg;
+    }
+
+    function renderStars() {
+      const stage = document.getElementById("heartStage");
+      stage.innerHTML = "";
+
+      STAR_POSITIONS.forEach((pos, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "star-btn";
+        btn.style.left = `${pos.x}%`;
+        btn.style.top = `${pos.y}%`;
+        btn.setAttribute("aria-label", ORDINALS[idx]);
+        btn.appendChild(createStarSvg());
+
+        if (openedSet.has(idx)) btn.classList.add("opened");
+        if (activeIndex === idx) btn.classList.add("active");
+
+        btn.addEventListener("click", () => {
+          activeIndex = idx;
+          openedSet.add(idx);
+          saveOpened();
+          playCrystalSparkle();
+          updateUI();
+        });
+
+        stage.appendChild(btn);
+      });
+    }
+
+    function updateUI() {
+      const buttons = document.querySelectorAll(".star-btn");
+      buttons.forEach((btn, idx) => {
+        btn.classList.toggle("opened", openedSet.has(idx));
+        btn.classList.toggle("active", activeIndex === idx);
+      });
+
+      const labelEl = document.getElementById("messageLabel");
+      const textEl = document.getElementById("messageText");
+      const counterEl = document.getElementById("counter");
+
+      if (activeIndex !== null) {
+        labelEl.textContent = ORDINALS[activeIndex];
+        textEl.textContent = MESSAGES[activeIndex];
+      }
+
+      counterEl.textContent = `تم فتح ${openedSet.size} من 12 نجمة`;
+    }
+
+    loadOpened();
+    renderStars();
+    updateUI();
+  </script>
+</body>
+</html>
