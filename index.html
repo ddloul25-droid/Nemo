@@ -37,15 +37,47 @@
       justify-content: center;
       align-items: center;
       padding: 28px 16px 40px;
+      overflow-x: hidden;
+    }
+
+    .ambient-sky {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .dust {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      opacity: 0;
+      animation: dustFloat var(--d, 7s) ease-in-out var(--delay, 0s) infinite;
+    }
+
+    @keyframes dustFloat {
+      0%, 100% { opacity: 0; transform: translateY(0) scale(0.7); }
+      50% { opacity: 0.65; transform: translateY(-18px) scale(1.25); }
     }
 
     .card {
+      position: relative;
+      z-index: 1;
       width: 100%;
       max-width: 440px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 14px;
+      animation: cardEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     /* الشعار الذهبي المزدوج */
@@ -59,6 +91,7 @@
       place-items: center;
       position: relative;
       box-shadow: 0 0 24px rgba(230, 196, 116, 0.16);
+      animation: emblemPulse 4.2s ease-in-out infinite;
     }
 
     .emblem::before {
@@ -67,6 +100,17 @@
       inset: 5px;
       border-radius: 50%;
       border: 1px solid var(--gold-dim);
+      animation: ringSpin 18s linear infinite;
+    }
+
+    @keyframes emblemPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(230, 196, 116, 0.16); }
+      50% { transform: scale(1.045); box-shadow: 0 0 34px rgba(230, 196, 116, 0.34); }
+    }
+
+    @keyframes ringSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
     .emblem span {
@@ -101,6 +145,12 @@
       aspect-ratio: 1 / 0.96;
       max-width: 390px;
       margin: 2px auto;
+      animation: heartBreath 5.5s ease-in-out infinite;
+    }
+
+    @keyframes heartBreath {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.022); }
     }
 
     .star-btn {
@@ -114,7 +164,7 @@
     }
 
     .star-btn:hover {
-      transform: translate(-50%, -50%) scale(1.14);
+      transform: translate(-50%, -50%) scale(1.2) !important;
     }
 
     .star-btn:focus-visible {
@@ -128,16 +178,36 @@
       display: block;
       fill: var(--gold);
       filter: drop-shadow(0 0 8px rgba(230, 196, 116, 0.45));
-      transition: fill 0.35s ease, filter 0.35s ease;
+      transition: fill 0.35s ease, filter 0.35s ease, transform 0.35s ease;
+      animation: starTwinkle var(--twinkle-d, 3.4s) ease-in-out var(--twinkle-delay, 0s) infinite;
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% {
+        transform: scale(0.92) rotate(-4deg);
+        opacity: 0.78;
+        filter: drop-shadow(0 0 5px rgba(230, 196, 116, 0.35));
+      }
+      50% {
+        transform: scale(1.12) rotate(5deg);
+        opacity: 1;
+        filter: drop-shadow(0 0 14px rgba(247, 223, 156, 0.85));
+      }
     }
 
     .star-btn.opened svg {
       fill: var(--rose);
-      filter: drop-shadow(0 0 12px var(--rose-glow));
+      animation: roseTwinkle var(--twinkle-d, 3.8s) ease-in-out var(--twinkle-delay, 0s) infinite;
+    }
+
+    @keyframes roseTwinkle {
+      0%, 100% { transform: scale(0.98); filter: drop-shadow(0 0 8px rgba(227, 123, 157, 0.5)); }
+      50% { transform: scale(1.12); filter: drop-shadow(0 0 16px var(--rose-glow)); }
     }
 
     .star-btn.active svg {
-      transform: scale(1.12);
+      transform: scale(1.22);
+      filter: drop-shadow(0 0 20px var(--rose-glow));
     }
 
     /* صندوق الرسالة */
@@ -155,6 +225,17 @@
       flex-direction: column;
       justify-content: center;
       gap: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .message-box.animate-in .message-label,
+    .message-box.animate-in .message-text {
+      animation: messageReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes messageReveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .message-label {
@@ -195,10 +276,24 @@
       font-family: "Amiri", serif;
       font-size: 1.05rem;
       color: var(--gold-bright);
+      animation: quoteGlow 4.5s ease-in-out infinite;
+    }
+
+    @keyframes quoteGlow {
+      0%, 100% { opacity: 0.82; }
+      50% { opacity: 1; text-shadow: 0 0 14px rgba(247, 223, 156, 0.45); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="ambient-sky" id="ambientSky" aria-hidden="true"></div>
   <main class="card" aria-label="بطاقة نجوم 2027 على شكل قلب">
     <div class="emblem" aria-hidden="true">
       <span>Nemo</span>
@@ -209,7 +304,7 @@
 
     <section class="heart-stage" id="heartStage" aria-label="النجوم الاثنتا عشرة"></section>
 
-    <section class="message-box" aria-live="polite">
+    <section class="message-box" id="messageBox" aria-live="polite">
       <div class="message-label" id="messageLabel">نجمة 2027</div>
       <p class="message-text" id="messageText">اضغطي على أي نجمة لتفتحي رسالتها.</p>
     </section>
@@ -265,6 +360,19 @@
     let openedSet = new Set();
     let activeIndex = null;
     let audioCtx = null;
+
+    function renderAmbientDust() {
+      const sky = document.getElementById("ambientSky");
+      for (let i = 0; i < 22; i++) {
+        const dot = document.createElement("span");
+        dot.className = "dust";
+        dot.style.left = `${(i * 37) % 100}%`;
+        dot.style.top = `${(i * 53) % 100}%`;
+        dot.style.setProperty("--d", `${5 + (i % 5) * 1.4}s`);
+        dot.style.setProperty("--delay", `${(i % 7) * -0.8}s`);
+        sky.appendChild(dot);
+      }
+    }
 
     function loadOpened() {
       try {
@@ -328,6 +436,8 @@
         btn.className = "star-btn";
         btn.style.left = `${pos.x}%`;
         btn.style.top = `${pos.y}%`;
+        btn.style.setProperty("--twinkle-d", `${2.9 + (idx % 4) * 0.45}s`);
+        btn.style.setProperty("--twinkle-delay", `${(idx * -0.35).toFixed(2)}s`);
         btn.setAttribute("aria-label", ORDINALS[idx]);
         btn.appendChild(createStarSvg());
 
@@ -339,14 +449,14 @@
           openedSet.add(idx);
           saveOpened();
           playCrystalSparkle();
-          updateUI();
+          updateUI(true);
         });
 
         stage.appendChild(btn);
       });
     }
 
-    function updateUI() {
+    function updateUI(animateMessage = false) {
       const buttons = document.querySelectorAll(".star-btn");
       buttons.forEach((btn, idx) => {
         btn.classList.toggle("opened", openedSet.has(idx));
@@ -360,11 +470,19 @@
       if (activeIndex !== null) {
         labelEl.textContent = ORDINALS[activeIndex];
         textEl.textContent = MESSAGES[activeIndex];
+
+        if (animateMessage) {
+          const boxEl = document.getElementById("messageBox");
+          boxEl.classList.remove("animate-in");
+          void boxEl.offsetWidth;
+          boxEl.classList.add("animate-in");
+        }
       }
 
       counterEl.textContent = `تم فتح ${openedSet.size} من 12 نجمة`;
     }
 
+    renderAmbientDust();
     loadOpened();
     renderStars();
     updateUI();
